@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI-Armor - Secure Code Scanner</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen">
+
+  <div class="auth-container">
+
+    <h1 class="logo-big">🛡 AI Armor</h1>
+
+    <p class="subtitle">
+      Enterprise AI Security Scanner
+    </p>
+
+    <div class="tab-buttons">
+      <button id="tab-login" class="tab-btn active">Login</button>
+      <button id="tab-register" class="tab-btn">Register</button>
+    </div>
+
+    <div id="login-form">
+      <input id="login-username" placeholder="Username">
+      <input id="login-password" type="password" placeholder="Password">
+
+      <button id="login-btn">
+        Login
+      </button>
+    </div>
+
+    <div id="register-form" class="hidden">
+      <input id="reg-username" placeholder="Username">
+      <input id="reg-password" type="password" placeholder="Password">
+
+      <button id="register-btn">
+        Create Account
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- MAIN APP -->
+<div id="main-app" class="hidden">
+
+<header>
+
+  <div class="logo">
+    🛡 AI-Armor
+  </div>
+
+  <nav>
+
+    <a href="#" id="nav-dashboard" class="nav-link active">
+      Dashboard
+    </a>
+
+    <a href="#" id="nav-scan" class="nav-link">
+      Scan
+    </a>
+
+    <a href="#" id="nav-audit" class="nav-link">
+      Audit Log
+    </a>
+
+    <a href="#" id="nav-logout" class="nav-link logout">
+      Logout
+    </a>
+
+  </nav>
+
+  <div id="user-display">
+    User
+  </div>
+
+</header>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<div id="view-dashboard">
+
+<section class="hero">
+
+<h1>
+Welcome Back 👋
+</h1>
+
+<p>
+Monitor vulnerabilities and secure your codebase.
+</p>
+
+</section>
+
+<section class="stats-grid">
+
+<div class="stat-card">
+<h3>Total Scans</h3>
+<div id="stat-scans">0</div>
+</div>
+
+
+
+</section>
+
+<section class="quick-actions">
+
+<button id="goto-scan">
+Start New Scan
+</button>
+
+<button id="goto-audit">
+View Audit Logs
+</button>
+
+
+
+
+
+<table class="audit-table">
+
+
+
+<tbody id="dashboard-activity">
+
+</tbody>
+
+</table>
+
+</section>
+
+</div>
+
+<!-- SCAN VIEW -->
+
+<div id="view-scan" class="hidden">
+
+<section class="hero">
+
+<h1>
+Security issues caught before you ship.
+</h1>
+
+<p>
+Upload JS, TS or Python files.
+</p>
+
+</section>
+
+<section id="drop-zone" class="upload-zone">
+
+<div class="upload-inner">
+
+<h2>Upload Source Code</h2>
+
+<p>
+Drop files here or click to browse
+</p>
+
+<input
+type="file"
+id="file-input"
+accept=".py,.js,.ts"
+hidden
+>
+
+</div>
+
+<div
+id="selected-file"
+class="selected-file"
+hidden
+>
+
+<span id="file-name-display"></span>
+
+<button
+id="btn-scan"
+class="btn-scan"
+>
+Run Scan
+</button>
+
+</div>
+
+</section>
+
+<div id="loader" hidden>
+Analyzing...
+</div>
+
+<section id="results" hidden>
+
+<div class="results-header">
+
+<div id="risk-pill"></div>
+
+<div class="results-meta">
+
+<span id="meta-file"></span>
+
+<span id="meta-count"></span>
+
+<span id="meta-policy"></span>
+
+</div>
+
+<button id="btn-report">
+Download Report
+</button>
+
+</div>
+
+<div id="vuln-list"></div>
+
+</section>
+
+</div>
+
+<!-- AUDIT VIEW -->
+
+<div id="view-audit" class="hidden">
+
+<h2>Audit Log</h2>
+
+<table class="audit-table">
+
+<thead>
+
+<tr>
+<th>Timestamp</th>
+<th>File</th>
+<th>Issues</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody id="audit-body"></tbody>
+
+</table>
+
+</div>
+
+</main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
